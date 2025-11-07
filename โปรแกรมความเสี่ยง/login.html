@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ERM Dashboard - ลงชื่อเข้าใช้</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Professional Color Palette */
+  --bg:#f7fafc; 
+  --ink:#1f2937; /* Darker ink for better contrast */
+  --muted:#6b7280; 
+  --border:#d1d5db; /* Softer border */
+  --card:#fff;
+  
+  /* Enhanced Brand Color (Deeper, more serious tone) */
+  --brand:#B41F2D; 
+  --brand-hover: #9c1a27;
+  --brand-light: #fdedee;
+  
+  --primary-blue: #2563eb; 
+  --error: #dc2626;
+  --error-bg: #fee2e2;
+}
+html {
+    height: 100%;
+}
+body{
+  margin:0; 
+  color:var(--ink); 
+  font-family:'Sarabun', system-ui;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  /* Modern Background with subtle gradient */
+  background: var(--bg);
+  background: linear-gradient(135deg, #f0f4f8 0%, #eef1f5 100%);
+}
+.login-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
+  border-radius: 16px; /* Slightly larger radius */
+  padding: 40px; /* Increased padding */
+  /* Professional Shadow */
+  box-shadow: 0 15px 45px rgba(0,0,0,.1); 
+  width: min(90%, 400px);
+  box-sizing: border-box;
+  /* Subtle animation for a polished look */
+  animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.logo{
+  font-size: 28px; /* Slightly larger */
+  font-weight: 700; 
+  color: var(--brand);
+  text-align: center;
+  margin-bottom: 32px; /* Increased margin */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px; /* Increased gap */
+}
+.logo svg {
+    stroke: var(--brand);
+    animation: bounceIn 0.8s ease-out;
+}
+@keyframes bounceIn {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-5px);
+    }
+    60% {
+        transform: translateY(-2px);
+    }
+}
+label{
+  font-size:14px; 
+  color:var(--ink); /* Changed label color to ink for better readability */
+  font-weight: 600; 
+  margin-bottom: 6px; 
+  display: block;
+}
+input{
+  width:100%; 
+  padding:12px 16px; /* Increased padding */
+  border:1px solid var(--border);
+  border-radius:10px; 
+  background:#fff; 
+  font-size:16px; /* Larger text for accessibility */
+  font-family: 'Sarabun', system-ui;
+  box-sizing: border-box;
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); /* More subtle shadow */
+    outline: none;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.btn{
+  padding:12px 16px; 
+  border:none; /* Remove border for a cleaner look */
+  border-radius:10px; 
+  background:#fff; 
+  cursor:pointer; 
+  font-size:16px; /* Larger font */
+  font-weight: 600;
+  width: 100%;
+  font-family: 'Sarabun', system-ui;
+  transition: background-color .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden; /* For ripple effect */
+}
+.btn.brand{
+  background:var(--brand); 
+  color:#fff; 
+  box-shadow: 0 4px 15px rgba(180, 31, 45, 0.4); /* Brand shadow */
+}
+.btn.brand:hover {
+    background-color: var(--brand-hover); /* Darker on hover */
+    box-shadow: 0 6px 20px rgba(180, 31, 45, 0.5);
+}
+.btn.brand:disabled {
+    background-color: #fca5a5; /* Lighter red for disabled */
+    color: #fff;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+/* Ripple Effect Style */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-animation 0.6s linear;
+  background-color: rgba(255, 255, 255, 0.5); /* White ripple on brand button */
+}
+@keyframes ripple-animation {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+/* Error Message Box (Toast/Alert style) */
+#errorMessage {
+    color: var(--error);
+    background-color: var(--error-bg);
+    border: 1px solid #f9cdce;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 20px; /* Increased margin */
+    padding: 12px;
+    border-radius: 8px;
+    display: none;
+    font-weight: 600;
+    transition: opacity 0.3s ease-out;
+}
+.link-muted {
+    display: block;
+    text-align: right;
+    font-size: 14px;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+.link-muted a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.link-muted a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <div>ERM Dashboard</div>
+    </div>
+    <form id="loginForm" onsubmit="return false;">
+        <div class="form-group">
+            <label for="email">อีเมล</label>
+            <input type="email" id="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+            <label for="password">รหัสผ่าน</label>
+            <input type="password" id="password" required placeholder="• • • • • • • •">
+        </div>
+        <div class="link-muted">
+             <a href="#" id="forgotPasswordLink">ลืมรหัสผ่าน?</a>
+        </div>
+        <button class="btn brand" type="submit" id="loginBtn">ลงชื่อเข้าใช้</button>
+        <div id="errorMessage"></div>
+    </form>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+        getAuth, 
+        signInWithEmailAndPassword 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // **[สำคัญ]** แทนที่ด้วยค่า Firebase Config ของคุณ
+    const firebaseConfig = {
+        apiKey: "AIzaSyCpoM7luWM9BSIHPi9GYZkn9AmmygpjN7Y",
+        authDomain: "risk-management-2026.firebaseapp.com",
+        projectId: "risk-management-2026",
+        storageBucket: "risk-management-2026.firebasestorage.app",
+        messagingSenderId: "479259018777",
+        appId: "1:479259018777:web:ba771e66aedb20a3110c88",
+        measurementId: "G-JL1QHHWNV2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    
+    const loginForm = document.getElementById("loginForm");
+    const loginBtn = document.getElementById("loginBtn");
+    const emailInput = document.getElementById("email");
+    const errorMessage = document.getElementById("errorMessage");
+
+    // Helper function for Ripple Effect
+    function createRipple(event) {
+        const button = event.currentTarget;
+        const circle = document.createElement('span');
+        const diameter = Math.max(button.clientWidth, button.clientHeight);
+        const radius = diameter / 2;
+
+        circle.style.width = circle.style.height = `${diameter}px`;
+        circle.style.left = `${event.clientX - (button.offsetLeft + radius)}px`;
+        circle.style.top = `${event.clientY - (button.offsetTop + radius)}px`;
+        circle.classList.add('ripple');
+
+        const ripple = button.getElementsByClassName('ripple')[0];
+
+        if (ripple) {
+            ripple.remove();
+        }
+
+        button.appendChild(circle);
+    }
+    
+    // Attach Ripple Effect listener
+    loginBtn.addEventListener('click', createRipple);
+
+    // Basic Email Validation Helper
+    function isValidEmail(email) {
+        // Simple regex for email format
+        const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        return re.test(String(email).toLowerCase());
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        
+        const email = emailInput.value.trim();
+        const password = document.getElementById("password").value;
+        
+        // 1. Client-side Validation
+        if (!isValidEmail(email)) {
+            errorMessage.textContent = "โปรดระบุรูปแบบอีเมลที่ถูกต้อง (เช่น name@domain.com)";
+            errorMessage.style.display = "block";
+            emailInput.focus();
+            return;
+        }
+
+        // 2. Start Loading State
+        loginBtn.disabled = true;
+        loginBtn.textContent = "กำลังลงชื่อเข้าใช้...";
+        errorMessage.style.display = "none";
+
+        try {
+            const userCredential = await signInWithEmailAndPassword(auth, email, password);
+            console.log("Login successful:", userCredential.user);
+            
+            // Success: Redirect
+            window.location.href = 'index.html';
+            
+        } catch (error) {
+            console.error("Login failed:", error.code, error.message);
+            
+            // 3. Handle Errors
+            let displayMessage = "เกิดข้อผิดพลาดในการลงชื่อเข้าใช้ โปรดลองอีกครั้ง";
+            
+            // More user-friendly error messages based on Firebase codes
+            switch(error.code) {
+                case 'auth/invalid-email':
+                case 'auth/user-not-found':
+                case 'auth/wrong-password':
+                    displayMessage = "อีเมลหรือรหัสผ่านไม่ถูกต้อง โปรดตรวจสอบอีกครั้ง";
+                    break;
+                case 'auth/too-many-requests':
+                    displayMessage = "พยายามเข้าสู่ระบบหลายครั้งเกินไป โปรดลองอีกครั้งในภายหลัง";
+                    break;
+            }
+
+            errorMessage.textContent = displayMessage;
+            errorMessage.style.display = "block";
+            
+            // 4. Reset Button State
+            loginBtn.disabled = false;
+            loginBtn.textContent = "ลงชื่อเข้าใช้";
+        }
+    });
+
+    // Dummy link handler for Forgot Password
+    document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('โปรดติดต่อผู้ดูแลระบบ');
+    });
+
+</script>
+</body>
+</html>
